@@ -1,0 +1,113 @@
+﻿using MyApp.Models;
+
+namespace MyApp.Repos;
+
+public class RecipeRepoMock : IRecipeRepo {
+	public ICollection<RecipeModel> Recipes { get; set; }
+	public ICollection<CategoryModel> Categories { get; set; }
+
+	public RecipeRepoMock() {
+		SeedRecipes();
+		SeedCategories();
+	}
+
+	private void SeedRecipes() {
+		ICollection<RecipeModel> recipes = [];
+		for (int i = 0; i <= 5; i++) {
+			recipes.Add(new() {
+				Name = $"Becherkuchen {i}",
+				Category = new() {
+					Name = "Category",
+				},
+				Ingredients = [
+					new() {
+						Name = "Ei",
+						Amount = 3,
+						Unit = "Stk."
+					},
+					new() {
+						Name = "Kristallzucker",
+						Amount = 1,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "Vanillezucker",
+						Amount = 1,
+						Unit = "Pkg."
+					},
+					new() {
+						Name = "Öl (kein Olivenöl !!!)",
+						Amount = 0.5,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "Sauerrahm",
+						Amount = 1,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "Kakao (grobkörnig)",
+						Amount = 1,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "geriebene Nüsse (Haselnüsse)",
+						Amount = 1,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "Mehl (glatt)",
+						Amount = 1,
+						Unit = "Becher"
+					},
+					new() {
+						Name = "Backpulver",
+						Amount = 0.75,
+						Unit = "Pkg."
+					},
+				],
+				Spices = [
+					new() {
+						Name = "Salz",
+						Amount = 1,
+						Unit = "Prise"
+					},
+				],
+				Description =
+					"1) Eier, Zucker, Vanillezucker und Salz schaumig rühren. Öl langsam einrühren, Sauerrahm, Kakao und Nüsse unter ständigem Rühren dazugeben. Danach Mehl mit Backpulver mischen und unterrühren.\n" +
+					"Form mit Backpapier auskleiden, befetten und bemehlen.\n\n" +
+					"2) Danach im vorgeheiztem Backrohr bei 160*C Heißluft ca. 45 Minuten backen.\n\n" +
+					"3) Mit Backnadel testen —> saubere Backnadel heißt fertig.\n\n" +
+					"4) Kuchen auf einen Teller stürzen, mit Marmelade bestreichen und die Schokoglasur darauf geben.",
+				Hints = "Wenn kein Kakao verwendet wird -> 1,5 mal geriebene Nüsse"
+			});
+		}
+
+		Recipes.Append(recipes);
+	}
+
+	private void SeedCategories() =>
+		Categories.Append([
+			new() { Name = "Suppen / Vorspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
+			new() { Name = "Hauptspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
+			new() { Name = "Nachspeisen / Süßspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
+			new() { Name = "Saisonales / Geburtstage", ImageSource = ImageSource.FromFile("ramen.jpg") },
+			new() { Name = "Sonstiges (Dips/Saucen)", ImageSource = ImageSource.FromFile("ramen.jpg") },
+			new() {
+				Name = "Teige (z.B. Brot, Pizza Gnocchi)", ImageSource = ImageSource.FromFile("ramen.jpg")
+			}
+		]);
+
+	public Task AddRecipe(RecipeModel recipe) {
+		Recipes.Add(recipe);
+		return Task.CompletedTask;
+	}
+
+	public Task<IEnumerable<RecipeModel>> GetRecipes() => Task.FromResult<IEnumerable<RecipeModel>>(Recipes);
+
+	public Task<IEnumerable<RecipeModel>> GetRecipes(Func<string, RecipeModel> predicate) {
+		throw new NotImplementedException();
+	}
+
+	public Task<IEnumerable<CategoryModel>> GetCategories() => Task.FromResult<IEnumerable<CategoryModel>>(Categories);
+}

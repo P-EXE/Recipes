@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             xmlns:m="clr-namespace:MyApp.Models"
+             x:Class="MyApp.Views.RecipesPage"
+             x:DataType="vm:RecipesVM">
+
+	<ScrollView>
+		<StackLayout Orientation="Vertical">
+			<Grid HeightRequest="256"
+			      BackgroundColor="#000000"
+			      x:DataType="m:CategoryModel">
+				<Image Source="{Binding  ImageSource}" Aspect="AspectFill" />
+				<Rectangle BackgroundColor="#80000000"
+				           StrokeThickness="0" />
+				<Label Text="{Binding Name}"
+				       HorizontalOptions="Start"
+				       VerticalOptions="End"
+				       Margin="24" />
+			</Grid>
+			<CollectionView ItemsSource="{Binding Recipes}"
+			                SelectionMode="Single"
+			                SelectedItem="{Binding Selection}"
+			                SelectionChangedCommand="{Binding GoToRecipeReadCommand}"
+			                SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}"
+			                Margin="8">
+				<CollectionView.ItemsLayout>
+					<GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="8" HorizontalItemSpacing="8" />
+				</CollectionView.ItemsLayout>
+				<CollectionView.ItemTemplate>
+					<DataTemplate x:DataType="m:RecipeModel">
+						<Border StrokeThickness="0.25">
+							<Border.StrokeShape>
+								<RoundRectangle CornerRadius="8" />
+							</Border.StrokeShape>
+							<Grid HeightRequest="{Binding Source={RelativeSource Self},Path=Width}"
+							      RowDefinitions="*,auto"
+							      Padding="8">
+								<Label Grid.Row="1"
+								       Text="{Binding Name}"
+								       VerticalOptions="Center"
+								       HorizontalOptions="Center"
+								       LineBreakMode="CharacterWrap"
+								       HorizontalTextAlignment="Center" />
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+		</StackLayout>
+	</ScrollView>
+</ContentPage>

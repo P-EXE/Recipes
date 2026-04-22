@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             xmlns:m="clr-namespace:MyApp.Models"
+             x:Class="MyApp.Views.SearchPage"
+             x:DataType="vm:SearchVM">
+
+  <ContentPage.Resources>
+	<Style TargetType="Border">
+	  <Setter Property="VisualStateManager.VisualStateGroups">
+		<VisualStateGroupList>
+		  <VisualStateGroup x:Name="CommonStates">
+			<VisualState x:Name="Normal" >
+			  <VisualState.Setters>
+				<Setter Property="BackgroundColor"
+						Value="#333333" />
+				<Setter Property="Stroke"
+						Value="#666666" />
+			  </VisualState.Setters>
+			</VisualState>
+			<VisualState x:Name="Selected">
+			  <VisualState.Setters>
+				<Setter Property="BackgroundColor"
+                        Value="#999999" />
+				<Setter Property="Stroke"
+						Value="#CCCCCC" />
+			  </VisualState.Setters>
+			</VisualState>
+		  </VisualStateGroup>
+		</VisualStateGroupList>
+	  </Setter>
+	</Style>
+  </ContentPage.Resources>
+
+  <Grid RowDefinitions="*,auto">
+	<ScrollView Grid.Row="0">
+	  <CollectionView ItemsSource="{Binding  Results}"
+			          SelectionMode="Single"
+			          SelectedItem="{Binding Selection}"
+			          SelectionChangedCommand="{Binding GoToDetailsCommand}"
+			          SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}"
+			          Margin="8">
+		<CollectionView.ItemsLayout>
+		  <GridItemsLayout Orientation="Vertical" Span="4" VerticalItemSpacing="8" HorizontalItemSpacing="8" />
+		</CollectionView.ItemsLayout>
+		<CollectionView.ItemTemplate>
+		  <DataTemplate x:DataType="m:RecipeModel">
+			<Border>
+			  <Grid HeightRequest="{Binding Source={RelativeSource Self},Path=Width}">
+				<Label Text="{Binding Name}" VerticalOptions="Center" HorizontalOptions="Center" />
+			  </Grid>
+			</Border>
+		  </DataTemplate>
+		</CollectionView.ItemTemplate>
+	  </CollectionView>
+	</ScrollView>
+	<StackLayout Grid.Row="1" Orientation="Vertical">
+	  <ScrollView Orientation="Horizontal">
+		<CollectionView ItemsSource="{Binding  Modes}"
+				        SelectionMode="Single"
+				        SelectedItem="{Binding Mode}">
+		  <CollectionView.ItemsLayout>
+			<LinearItemsLayout Orientation="Horizontal" />
+		  </CollectionView.ItemsLayout>
+
+		  <CollectionView.ItemTemplate>
+			<DataTemplate x:DataType="x:String">
+			  <Border Padding="12,0" StrokeThickness="1">
+				<Border.StrokeShape>
+				  <RoundRectangle CornerRadius="1024" />
+				</Border.StrokeShape>
+				<Label Text="{Binding}" 
+				   VerticalOptions="Center" 
+				   HorizontalOptions="Center" />
+			  </Border>
+			</DataTemplate>
+		  </CollectionView.ItemTemplate>
+		</CollectionView>
+	  </ScrollView>
+	  <SearchBar Placeholder="Search or Filter Recipes" />
+	</StackLayout>
+  </Grid>
+
+</ContentPage>

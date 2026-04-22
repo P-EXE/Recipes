@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             x:Class="MyApp.Views.SettingsPage"
+             x:DataType="vm:SettingsVM">
+	<Grid>
+		<ActivityIndicator IsRunning="True"
+		                   IsVisible="{Binding IsLoading}" />
+		<ScrollView>
+			<StackLayout Orientation="Vertical"
+			             Spacing="8"
+			             Padding="8">
+				<Picker ItemsSource="{Binding UnitSystem}"
+				        ItemDisplayBinding="{Binding .}"
+				        SelectedItem="{Binding SelectedUnitSystem}" />
+				<Grid ColumnDefinitions="*,auto"
+				      ColumnSpacing="8">
+					<Entry Grid.Column="0"
+					       Placeholder="Set recipes folder path"
+					       Text="{Binding RecipesFolderPath}" />
+					<Button Grid.Column="1"
+					        Text="Set"
+					        Command="{Binding SetRecipesFolderCommand}" />
+				</Grid>
+				<Button Text="Export all recipes" Command="{Binding ExportAllRecipesCommand}" />
+			</StackLayout>
+		</ScrollView>
+	</Grid>
+</ContentPage>

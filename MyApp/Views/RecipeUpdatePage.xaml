@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             xmlns:m="clr-namespace:MyApp.Models"
+             x:Class="MyApp.Views.RecipeUpdatePage"
+             x:DataType="vm:RecipeUpdateVM">
+	<Grid RowDefinitions="*,auto">
+		<ScrollView Grid.Row="0">
+			<StackLayout Orientation="Vertical" Spacing="8" Padding="8">
+				<Entry Placeholder="Name" Text="{Binding Recipe.Name}" />
+				<Entry Placeholder="Category" Text="{Binding Recipe.Category}" />
+				<Entry Placeholder="Ingredients" Text="{Binding Recipe.Ingredients}" />
+				<Entry Placeholder="Spices" Text="{Binding Recipe.Spices}" />
+				<Editor Placeholder="Description" Text="{Binding Recipe.Description}" />
+				<Editor Placeholder="Hints" Text="{Binding Recipe.Hints}" />
+			</StackLayout>
+		</ScrollView>
+		<StackLayout Grid.Row="1"
+		             Orientation="Horizontal"
+		             Spacing="8"
+		             Padding="8"
+		             FlowDirection="RightToLeft">
+			<Button Text="Save" />
+			<Button Text="Discard" />
+		</StackLayout>
+	</Grid>
+
+</ContentPage>
