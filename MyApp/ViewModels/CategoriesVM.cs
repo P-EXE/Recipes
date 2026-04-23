@@ -2,25 +2,25 @@
 using CommunityToolkit.Maui.Core.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
 using MyApp.Models;
 using MyApp.Repos;
 
 namespace MyApp.ViewModels;
 
-public partial class CategoriesVM : ViewModel {
-	private IRecipeRepo _recipeRepo { get; init; }
+public partial class CategoriesVM : ObservableObject {
+	private readonly IRecipeRepo _recipeRepo;
 
-	[ObservableProperty]
-	public partial ObservableCollection<CategoryModel> Categories { get; private set; } =
-		recipeRepo.GetCategories().ToObservableCollection();
+	[ObservableProperty] public required partial ObservableCollection<CategoryModel> Categories { get; set; }
 
 	[ObservableProperty] public partial CategoryModel? Selection { get; set; }
 
-	public CategoriesVM(IRecipeRepo recipeRepo) : base() {
+	public CategoriesVM(IRecipeRepo recipeRepo) {
 		_recipeRepo = recipeRepo;
+		InitAsync().ConfigureAwait(false);
 	}
-
+	private async Task InitAsync() {
+		Categories = (await _recipeRepo.GetCategories()).ToObservableCollection();
+	}
 	[RelayCommand]
 	private async Task GoToRecipes(CategoryModel category) {
 		await Shell.Current.GoToAsync(Routes.RecipesPage, true, new() {
@@ -28,13 +28,8 @@ public partial class CategoriesVM : ViewModel {
 		});
 		Selection = null;
 	}
-
 	[RelayCommand]
 	private async Task GoToRecipeCreate() {
 		await Shell.Current.GoToAsync(Routes.RecipeCreatePage, true);
-	}
-
-	public override Task InitAsync() {
-		throw new NotImplementedException();
 	}
 }

@@ -1,12 +1,18 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MyApp.Models;
+using MyApp.Repos;
 
 namespace MyApp.ViewModels;
 
 [QueryProperty(nameof(Recipe), nameof(Recipe))]
 public partial class RecipeReadVM : ObservableObject {
+	private readonly IRecipeRepo _recipeRepo;
 	[ObservableProperty] public partial RecipeModel? Recipe { get; set; }
+
+	public RecipeReadVM(IRecipeRepo recipeRepo) {
+		_recipeRepo = recipeRepo;
+	}
 
 	[RelayCommand]
 	private async Task GoToRecipeUpdate(RecipeModel recipe) =>
@@ -22,6 +28,10 @@ public partial class RecipeReadVM : ObservableObject {
 			"OK",
 			"Cancel");
 
-		if (delete) await Shell.Current.GoToAsync("..");
+		if (!delete)
+			return;
+
+		await _recipeRepo.RemoveRecipe(Recipe);
+		await Shell.Current.GoToAsync("..");
 	}
 }

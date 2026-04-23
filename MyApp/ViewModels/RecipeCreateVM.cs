@@ -1,5 +1,4 @@
 ﻿using System.Collections.ObjectModel;
-using CommunityToolkit.Maui.Core.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MyApp.Models;
@@ -9,47 +8,40 @@ namespace MyApp.ViewModels;
 
 public partial class RecipeCreateVM : ObservableObject {
 	private readonly IRecipeRepo _recipeRepo;
-	private readonly Task _initTask;
 	[ObservableProperty] public partial bool IsLoading { get; set; }
 
 	#region RecipeModel stuff
-
-	[ObservableProperty] public partial string Name { get; set; }
-	[ObservableProperty] public partial CategoryModel Category { get; set; }
+	[ObservableProperty] public partial string? Name { get; set; }
+	[ObservableProperty] public partial CategoryModel? Category { get; set; }
 	[ObservableProperty] public partial ObservableCollection<IngredientModel> Ingredients { get; set; } = [];
 	[ObservableProperty] public partial ObservableCollection<IngredientModel> Spices { get; set; } = [];
-	[ObservableProperty] public partial string Description { get; set; }
-	[ObservableProperty] public partial string Hints { get; set; }
-
+	[ObservableProperty] public partial string? Description { get; set; }
+	[ObservableProperty] public partial string? Hints { get; set; }
 	#endregion
 
-	[ObservableProperty]
-	public partial ObservableCollection<CategoryModel> Categories { get; set; }
-
-	[ObservableProperty]
-	public partial ObservableCollection<string> Units { get; set; }
+	[ObservableProperty] public required partial IEnumerable<CategoryModel> Categories { get; set; }
+	[ObservableProperty] public partial ObservableCollection<string>? Units { get; set; }
 
 	public RecipeCreateVM(IRecipeRepo recipeRepo) {
 		_recipeRepo = recipeRepo;
-		_initTask = Task.CompletedTask;
+		InitAsync().ConfigureAwait(false);
+	}
+	private async Task InitAsync() {
+		Categories = await _recipeRepo.GetCategories();
 	}
 
 	[RelayCommand]
 	private async Task AddIngredient() =>
 		Ingredients.Add(new());
-
 	[RelayCommand]
 	private async Task RemoveIngredient(IngredientModel ingredient) =>
 		Ingredients.Remove(ingredient);
-
 	[RelayCommand]
 	private async Task AddSpice() =>
 		Spices.Add(new());
-
 	[RelayCommand]
 	private async Task RemoveSpice(IngredientModel ingredient) =>
 		Spices.Remove(ingredient);
-
 	[RelayCommand]
 	private async Task CreateRecipe() {
 		RecipeModel recipe = new() {
@@ -60,11 +52,12 @@ public partial class RecipeCreateVM : ObservableObject {
 			Description = Description,
 			Hints = Hints
 		};
-		_recipeRepo.AddRecipe(recipe);
-			await Shell.Current.GoToAsync("..");
-	}
-
-	[RelayCommand]
-	private async Task DiscardRecipe() =>
+		await _recipeRepo.AddRecipe(recipe);
 		await Shell.Current.GoToAsync("..");
+	}
+	[RelayCommand]
+	private async Task DiscardRecipe() {
+		
+		await Shell.Current.GoToAsync("..");
+	}
 }

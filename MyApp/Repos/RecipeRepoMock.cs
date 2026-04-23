@@ -3,15 +3,15 @@
 namespace MyApp.Repos;
 
 public class RecipeRepoMock : IRecipeRepo {
-	public ICollection<RecipeModel> Recipes { get; set; }
-	public ICollection<CategoryModel> Categories { get; set; }
+	private ICollection<RecipeModel> Recipes { get; set; } = [];
+	private ICollection<CategoryModel> Categories { get; set; } = [];
 
 	public RecipeRepoMock() {
-		SeedRecipes();
-		SeedCategories();
+		Recipes = SeedRecipes();
+		Categories = SeedCategories();
 	}
 
-	private void SeedRecipes() {
+	private ICollection<RecipeModel> SeedRecipes() {
 		ICollection<RecipeModel> recipes = [];
 		for (int i = 0; i <= 5; i++) {
 			recipes.Add(new() {
@@ -83,20 +83,18 @@ public class RecipeRepoMock : IRecipeRepo {
 			});
 		}
 
-		Recipes.Append(recipes);
+		return recipes;
 	}
-
-	private void SeedCategories() =>
-		Categories.Append([
-			new() { Name = "Suppen / Vorspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
-			new() { Name = "Hauptspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
-			new() { Name = "Nachspeisen / Süßspeisen", ImageSource = ImageSource.FromFile("ramen.jpg") },
-			new() { Name = "Saisonales / Geburtstage", ImageSource = ImageSource.FromFile("ramen.jpg") },
-			new() { Name = "Sonstiges (Dips/Saucen)", ImageSource = ImageSource.FromFile("ramen.jpg") },
-			new() {
-				Name = "Teige (z.B. Brot, Pizza Gnocchi)", ImageSource = ImageSource.FromFile("ramen.jpg")
-			}
-		]);
+	private ICollection<CategoryModel> SeedCategories() {
+		return [
+			new(name: "Suppen / Vorspeisen", imageSource: ImageSource.FromFile("ramen.jpg")),
+			new(name: "Hauptspeisen", imageSource: ImageSource.FromFile("ramen.jpg")),
+			new(name: "Nachspeisen / Süßspeisen", imageSource: ImageSource.FromFile("ramen.jpg")),
+			new(name: "Saisonales / Geburtstage", imageSource: ImageSource.FromFile("ramen.jpg")),
+			new(name: "Sonstiges (Dips/Saucen)", imageSource: ImageSource.FromFile("ramen.jpg")),
+			new(name: "Teige (z.B. Brot, Pizza Gnocchi)", imageSource: ImageSource.FromFile("ramen.jpg"))
+		];
+	}
 
 	public Task AddRecipe(RecipeModel recipe) {
 		Recipes.Add(recipe);
@@ -108,6 +106,8 @@ public class RecipeRepoMock : IRecipeRepo {
 	public Task<IEnumerable<RecipeModel>> GetRecipes(Func<string, RecipeModel> predicate) {
 		throw new NotImplementedException();
 	}
+	public async Task RemoveRecipe(RecipeModel recipe) =>
+		Recipes.Remove(recipe);
 
 	public Task<IEnumerable<CategoryModel>> GetCategories() => Task.FromResult<IEnumerable<CategoryModel>>(Categories);
 }
